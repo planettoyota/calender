@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Planet Toyota - Calendar</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17191E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calendar">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4F6;--card:#fff;--ink:#17191E;--mut:#6B7079;--line:#E3E5E9;--soft:#EEF0F3;--red:#C8102E;--graphite:#17191E;--graphite-2:#22252C;--silver:#C9CDD3;
+  --ok:#1E7A4C;--okbg:#E3F3EA;--warn:#9A5B06;--warnbg:#FBF0DC;--bad:#B3261E;--badbg:#FBE5E3;--blue:#1D4F91;--bluebg:#E4ECF8;
+  --shadow:0 1px 1px rgba(23,25,30,.04),0 10px 30px -12px rgba(23,25,30,.18);--gut:max(16px,calc(50vw - 560px))}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1114;--card:#181B20;--ink:#F1F2F4;--mut:#9AA0AA;--line:#2A2E35;--soft:#20242A;--graphite:#0B0C0F;--graphite-2:#16181D;
+  --okbg:#14301F;--ok:#5FD08F;--warnbg:#33260F;--warn:#E9B25C;--badbg:#3A1714;--bad:#F08A80;--bluebg:#16243A;--blue:#8DB4EC;--shadow:0 1px 1px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden}
+body{font:15px/1.45 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-feature-settings:"tnum" 1;min-height:100dvh}
+h1,h2,h3,h4,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hide{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.band{position:relative;background:radial-gradient(120% 90% at 85% -10%,rgba(255,255,255,.12),rgba(255,255,255,0) 55%),linear-gradient(180deg,var(--graphite-2),var(--graphite));
+  color:#F4F5F7;padding:calc(18px + env(safe-area-inset-top)) var(--gut) 0}
+.band .row1{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--silver);flex:1;min-width:0}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--red);display:grid;place-items:center;font:800 10px/1 Manrope,sans-serif;color:#fff;font-style:normal}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600}
+.queue{display:flex;align-items:flex-end;gap:22px;margin-top:18px;flex-wrap:wrap}
+.queue .big{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:.95}
+.queue .big small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--silver);margin-top:8px}
+.queue .split{display:flex;gap:18px;padding-bottom:4px}
+.queue .split div{font-size:13px;color:var(--silver)}
+.queue .split b{display:block;font-size:20px;color:#fff;font-weight:700}
+.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none;position:relative}
+.tabs::-webkit-scrollbar{display:none}
+.tabs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--red),rgba(200,16,46,.5) 40%,rgba(200,16,46,0))}
+.tabs button{border:0;background:none;color:var(--silver);padding:10px 12px 12px;font-weight:600;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;position:relative;z-index:1}
+.tabs button.on{color:#fff;border-bottom-color:#fff}
+.tabs button em{font-style:normal;font-size:12px;background:rgba(255,255,255,.12);border-radius:20px;padding:1px 7px;margin-left:6px}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:2px 9px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.blue{background:var(--bluebg);color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--graphite);border-color:var(--graphite);color:#fff}
+.btn.call{background:var(--ok);border-color:var(--ok);color:#fff;flex:1}
+.btn.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--graphite);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
+#busy{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent);background-size:50% 100%;animation:bz 1s linear infinite;z-index:60}
+@keyframes bz{from{background-position:-50% 0}to{background-position:150% 0}}
+@media (prefers-reduced-motion:reduce){#busy{animation:none;background:var(--red)}}
+#gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+#gate b{font-size:19px}#gate p{color:var(--mut);max-width:320px;margin:8px 0 20px}
+.chip.hot{background:var(--badbg);color:var(--bad)}.chip.warm{background:var(--warnbg);color:var(--warn)}.chip.cold{background:var(--bluebg);color:var(--blue)}
+/* kinds: one colour each, used for the bar on items and the dots in the month */
+:root{--k-delivery:#1E7A4C;--k-testdrive:#1D4F91;--k-homevisit:#6B4FA3;--k-followup:#5B616B;--k-calling:#8A6D1F;--k-approval:#B3261E;--k-check:#0E7490;--k-service:#0F766E;--k-lead:#9A5B06;--k-complaint:#C8102E;--k-calls:#374151;--k-meeting:#7A2E8E;--k-task:#3F5E1A;--k-visit:#A23B72}
+@media (prefers-color-scheme:dark){:root{--k-delivery:#5FD08F;--k-testdrive:#8DB4EC;--k-homevisit:#B9A2EC;--k-followup:#A9AFB8;--k-calling:#E3C25F;--k-approval:#F08A80;--k-check:#5CC8E0;--k-service:#5ED3C2;--k-lead:#E9B25C;--k-complaint:#FF7A8A;--k-calls:#C9CDD3;--k-meeting:#D79BE6;--k-task:#A6CF6E;--k-visit:#F09BC4}}
+.wrap{padding:16px var(--gut) 48px}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-right:auto}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:9px;font-weight:700;font-size:14px;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.nav{display:inline-flex;gap:4px}
+.nav button{min-width:40px}
+select.who{min-height:36px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;max-width:200px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.legend button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 10px 4px 8px;font-size:13px;font-weight:600;color:var(--ink)}
+.legend button i{width:9px;height:9px;border-radius:50%;background:var(--kc)}
+.legend button.off{opacity:.4;text-decoration:line-through}
+.legend button em{font-style:normal;color:var(--mut);font-size:12px}
+/* agenda (day) */
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.strip button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.strip button small{font-size:11px;color:var(--mut);font-weight:600;text-transform:none}
+.strip button b{font-size:17px}
+.strip button span{font-size:11px;font-weight:700;color:var(--mut);min-height:15px}
+.strip button.on{background:var(--graphite);border-color:var(--graphite);color:#fff}.strip button.on small,.strip button.on span{color:var(--silver)}
+.strip button.today b{color:var(--red)}.strip button.on.today b{color:#fff}
+.day h3{font-size:13px;font-weight:700;color:var(--mut);margin:16px 2px 8px}
+.it{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--kc);border-radius:12px;padding:10px 12px;margin-bottom:8px;text-decoration:none;box-shadow:var(--shadow)}
+.it .tm{flex:0 0 52px;font-weight:800;font-size:14px}
+.it .tm small{display:block;font-weight:600;font-size:11px;color:var(--kc)}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font-size:15px}
+.it .tx span{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .tg{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.it.done{opacity:.55}.it.done .tx b{text-decoration:line-through}
+.empty{text-align:center;color:var(--mut);padding:40px 16px;border:1px dashed var(--line);border-radius:14px;background:var(--card)}
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:240px;display:flex;flex-direction:column;overflow:hidden}
+.wk header{display:flex;justify-content:space-between;align-items:baseline;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.wk header b{font-size:15px}.wk header small{color:var(--mut);font-weight:600}
+.wk.today header b{color:var(--red)}
+.wk .cell{padding:6px;display:flex;flex-direction:column;gap:4px}
+.mi{display:block;border-left:3px solid var(--kc);background:var(--soft);border-radius:6px;padding:4px 6px;font-size:12px;line-height:1.3;text-decoration:none}
+.mi b{font-weight:700}.mi span{color:var(--mut)}
+.mi.late{background:var(--badbg)}.mi.done{opacity:.5;text-decoration:line-through}
+.more{font-size:12px;font-weight:700;color:var(--blue);background:none;border:0;padding:2px 6px;text-align:left}
+/* month */
+.mon{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px}
+.mon .dn{background:var(--soft);font-size:12px;font-weight:700;color:var(--mut);padding:6px 8px}
+.mon button.c{background:var(--card);border:0;min-height:92px;padding:6px 6px 8px;text-align:left;display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.mon button.c.out{background:var(--bg);color:var(--mut)}
+.mon button.c .n{font-weight:800;font-size:14px}
+.mon button.c.today .n{color:#fff;background:var(--red);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.mon .dots{display:flex;flex-wrap:wrap;gap:3px}
+.mon .dots i{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:11px;font-weight:700;color:var(--kc)}
+.mon .dots i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--kc)}
+.mon .late{font-size:11px;font-weight:700;color:var(--bad)}
+@media (max-width:760px){
+  .week{grid-template-columns:1fr}.wk{min-height:0}
+  .mon button.c{min-height:62px;padding:4px}.mon .dots i{font-size:0;gap:0}.mon .dots i::before{width:6px;height:6px}
+}
+/* meetings, tasks and visits: the form and the detail sheet */
+.it.ev{cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+button.mi{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:0;font-family:inherit;color:inherit;cursor:pointer}
+.addbtn{background:var(--red);border-color:var(--red);color:#fff}
+#sheet{position:fixed;inset:0;z-index:70;background:rgba(15,17,20,.5);display:flex;align-items:flex-end;justify-content:center}
+#sheet .pane{background:var(--card);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:700px){#sheet{align-items:center}#sheet .pane{border-radius:18px}}
+#sheet h3{font-size:18px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+#sheet h3 i{width:10px;height:10px;border-radius:50%;background:var(--kc);flex:none}
+.fl{display:block;margin-bottom:12px}
+.fl>span{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.fl input,.fl select,.fl textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font:inherit;color:inherit}
+.fl textarea{min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kinds{display:flex;gap:6px}
+.kinds label{flex:1;position:relative}.kinds input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.kinds span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 4px;font-weight:700;font-size:14px;cursor:pointer}
+.kinds input:checked+span{background:var(--kc);border-color:var(--kc);color:#fff}
+.kinds input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.ppl{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow:auto;padding:2px}
+.ppl label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:14px;cursor:pointer}
+.fl .ppl input{width:16px;min-height:0;height:16px;margin:0;padding:0}
+.ppl label:has(input:checked){background:var(--bluebg);border-color:var(--blue);color:var(--blue);font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.acts .btn{flex:1}
+.facts{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.facts dt{color:var(--mut);font-weight:600}.facts dd{margin:0}
+.it .tx span.note{white-space:normal;font-style:italic;color:var(--ink);opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rembar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+#remind{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:80;width:min(520px,calc(100% - 24px));background:var(--ink);color:var(--card);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#remind b{flex:none}#remind span{flex:1;font-size:14px}#remind .btn{background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="gate"><b>Checking your login…</b><p>Please wait.</p></div>
+<div id="busy" class="hide"></div>
+<header class="band">
+  <div class="row1"><div class="brand"><i>PT</i><span id="who">Calendar</span></div><button class="iconbtn" id="refresh">Refresh</button><button class="iconbtn" id="portal">Portal</button></div>
+  <div class="queue" id="queue"></div>
+  <nav class="tabs" id="tabs" aria-label="View"><button data-v="day">Day</button><button data-v="week">Week</button><button data-v="month">Month</button></nav>
+</header>
+<main class="wrap"><div class="bar" id="bar"></div><div class="legend" id="legend"></div><div id="view"></div></main>
+<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="pane" id="pane"></div></div>
+<div id="remind" class="hide" role="alert"></div>
+<div id="toast" class="hide" role="status"></div>
+<script>
+'use strict';
+const API = 'https://script.google.com/macros/s/AKfycbzXfD9Cc88ABMVRNXUP71AwsPGGTbUgVxCUOuYq7eyvQ6ZwwSjC4J9sd-V8XvT8WRnB8A/exec';   // same Apps Script as New Vehicle Billing
+const PORTAL = 'https://planettoyota.github.io/main/';
+const APP_VERSION = '29 Nov 2026 (3)';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'], DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const today = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const addD = (ymd, n) => { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const dow = ymd => (new Date(ymd + 'T00:00:00Z').getUTCDay() + 6) % 7;   // Monday = 0
+const monday = ymd => addD(ymd, -dow(ymd));
+const dnum = ymd => +ymd.slice(8, 10);
+const fdl = ymd => { const d = new Date(ymd + 'T00:00:00Z'); return DOW[dow(ymd)] + ', ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()].slice(0, 3); };
+const t12 = s => { if (!s) return ''; const [h, m] = s.split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+const KIND = {delivery: 'Delivery', testdrive: 'Test drive', homevisit: 'Home visit', followup: 'Follow-up', approval: 'Loss to approve', check: 'CRE check call', calling: 'Calling list', service: 'Service booking', lead: 'Lead', complaint: 'Complaint', calls: 'Customer calls', meeting: 'Meeting', task: 'Task', visit: 'Visit'};
+const REP = {'': 'Does not repeat', daily: 'Every day', weekdays: 'Every day except Sunday', weekly: 'Every week', monthly: 'Every month'};
+const EVK = {Meeting: 'meeting', Task: 'task', Visit: 'visit'};
+let PEOPLE = null;
+let V = '', CUR = today(), DATA = {}, OFF = new Set(), WHO = '', RES = null;
+
+/* ---------- server ---------- */
+function sess(){ try { return JSON.parse(localStorage.getItem('pt_portal') || 'null') || {}; } catch (e) { return {}; } }
+const tok = () => sess().token || '';
+function jsonp(action, data){
+  return new Promise((res, rej) => {
+    const cb = 'cb' + Date.now() + Math.floor(Math.random() * 1e6), s = document.createElement('script');
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); rej(new Error('The server did not respond. Check the internet and try again.')); }, 60000);
+    window[cb] = r => { done(); if (r && r.ok) res(r); else rej(new Error(r && r.error === 'Unknown action' ? 'The Apps Script is older than this page. Ask the admin to deploy the latest New Vehicle Billing script.' : (r && r.error) || 'Error')); };
+    s.onerror = () => { done(); rej(new Error('No connection to the server. Check the internet and try again.')); };
+    s.src = API + '?action=' + action + '&callback=' + cb + '&n=' + Date.now() + '&payload=' + encodeURIComponent(JSON.stringify(Object.assign({ptk: tok()}, data || {})));
+    document.body.appendChild(s);
+  });
+}
+let busyN = 0;
+async function run(fn){ busyN++; $('busy').classList.remove('hide'); try { return await fn(); } catch (e) { toast(e.message, 6500); } finally { if (!--busyN) $('busy').classList.add('hide'); } }
+let tt; function toast(m, ms = 2600){ const t = $('toast'); t.textContent = m; t.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(() => t.classList.add('hide'), ms); }
+function gate(title, msg, retry){ const g = $('gate'); g.classList.remove('hide'); g.innerHTML = `<b>${esc(title)}</b><p>${esc(msg)}</p>` + (retry ? '<button class="btn pri" onclick="location.reload()">Try again</button><br>' : '') + `<button class="btn" onclick="location.href=PORTAL">Go to Staff Portal</button>`; }
+
+/* ---------- data: the range on screen (a week for Day and Week, the whole month grid for Month) ---------- */
+function range(){
+  if (V === 'month') { const f = monday(CUR.slice(0, 8) + '01'), last = addD(addD(CUR.slice(0, 8) + '01', 32).slice(0, 8) + '01', -1); return [f, addD(monday(last), 6)]; }
+  const f = monday(CUR); return [f, addD(f, 6)];
+}
+async function load(force){
+  const [f, t] = range(), key = f + '|' + t;
+  if (!force && DATA[key]) { RES = DATA[key]; return; }
+  RES = DATA[key] = await jsonp('calItems', {from: f, to: t});
+  if (RES.items.some(i => i.d === today())) planReminders(RES.items);
+}
+/* ---------- reminders (while the Calendar is open): 15 minutes before anything with a time today ---------- */
+const REM_MIN = 15; let REM_T = [];
+const canNotify = () => 'Notification' in window;
+function remKey(i){ return 'pt_cal_rem_' + today() + '_' + (i.id || i.hash || i.title) + '_' + i.tm; }
+function planReminders(items){
+  REM_T.forEach(clearTimeout); REM_T = [];
+  const now = new Date(Date.now() + 5.5 * 3600e3), mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+  items.filter(i => i.d === today() && i.tm && !i.done && (!WHO || isWho(i))).forEach(i => {
+    const at = +i.tm.slice(0, 2) * 60 + +i.tm.slice(3, 5) - REM_MIN, wait = (at - mins) * 60000 - now.getUTCSeconds() * 1000;
+    if (at + REM_MIN < mins) return;   // already past
+    REM_T.push(setTimeout(() => remind(i), Math.max(0, wait)));
+  });
+}
+function remind(i){
+  try { if (localStorage.getItem(remKey(i))) return; localStorage.setItem(remKey(i), '1'); } catch (e) {}
+  const msg = t12(i.tm) + ' · ' + KIND[i.k] + ': ' + i.title + (i.sub ? ' (' + i.sub + ')' : '');
+  $('remind').innerHTML = `<b>Coming up</b><span>${esc(msg)}</span><button class="btn sm" id="remOk">OK</button>`; $('remind').classList.remove('hide');
+  $('remOk').onclick = () => $('remind').classList.add('hide');
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+  if (canNotify() && Notification.permission === 'granted') {
+    const opts = {body: msg, tag: remKey(i), icon: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#C8102E"/><text x="32" y="42" font-size="26" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold">PT</text></svg>')};
+    try { new Notification('Planet Toyota calendar', opts); }
+    catch (e) { if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.showNotification('Planet Toyota calendar', opts)).catch(() => {}); }
+  }
+}
+function remBar(){
+  if (!canNotify() || Notification.permission !== 'default') return '';
+  return `<div class="rembar">Get a reminder 15 minutes before each meeting, test drive or delivery while this page is open. <button class="btn sm" id="remOn">Turn on reminders</button></div>`;
+}
+const appUrl = (id, hash) => { const a = (sess().apps || []).find(x => x.id === id); return a && /^https:\/\//.test(a.url) ? String(a.url).split('#')[0] + (hash || '') : ''; };
+const names = i => i.id ? String(i.who || '').split(',').map(x => x.trim()).filter(Boolean) : i.who ? [i.who] : [];
+const isWho = i => !WHO || names(i).includes(WHO);
+const shown = () => (RES ? RES.items : []).filter(i => !OFF.has(i.k) && isWho(i));
+const onDay = (d) => shown().filter(i => i.d === d);
+
+/* ---------- drawing ---------- */
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === V));
+  const all = RES ? RES.items : [], td = all.filter(i => i.d === today()), late = td.filter(i => i.late).length;
+  $('queue').innerHTML = `<div class="big">${td.length}<small>things on your plate today</small></div><div class="split"><div><b>${late}</b>overdue</div><div><b>${all.filter(i => i.k === 'delivery' && !i.done).length}</b>deliveries this ${V === 'month' ? 'month' : 'week'}</div><div><b>${all.filter(i => i.k === 'testdrive' || i.k === 'homevisit').length}</b>test drives &amp; visits</div></div>`;
+  const [f] = range(), title = V === 'month' ? MON[+CUR.slice(5, 7) - 1] + ' ' + CUR.slice(0, 4) : V === 'week' ? fdl(f) + ' – ' + fdl(addD(f, 6)) : fdl(CUR) + (CUR === today() ? ' · today' : '');
+  const people = [...new Set(all.flatMap(names))].sort();
+  $('bar').innerHTML = `<h2>${esc(title)}</h2><div class="nav"><button class="btn sm" data-go="-1" aria-label="Previous">‹</button><button class="btn sm" data-go="0">Today</button><button class="btn sm" data-go="1" aria-label="Next">›</button></div>
+    <button class="btn sm addbtn" id="addEv">+ New</button>${people.length > 1 ? `<select class="who" id="whoSel" aria-label="Person"><option value="">Everyone</option>${people.map(p => `<option${p === WHO ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}`;
+  const kinds = Object.keys(KIND).filter(k => all.some(i => i.k === k));
+  $('legend').innerHTML = kinds.map(k => `<button data-k="${k}" class="${OFF.has(k) ? 'off' : ''}" style="--kc:var(--k-${k})" aria-pressed="${!OFF.has(k)}"><i></i>${KIND[k]} <em>${all.filter(i => i.k === k && isWho(i)).length}</em></button>`).join('');
+  $('view').innerHTML = remBar() + (V === 'day' ? dayHtml() : V === 'week' ? weekHtml() : monthHtml());
+  const ro = $('remOn'); if (ro) ro.onclick = () => Notification.requestPermission().then(p => { toast(p === 'granted' ? 'Reminders are on' : 'Reminders are off. You can allow them in the browser settings.'); render(); });
+}
+function link(i){ return appUrl(i.app, i.hash); }
+const evAttr = i => ` data-ev="${esc(i.id)}" data-occ="${esc(i.occ)}"`;
+function itemHtml(i){
+  const u = i.id ? '' : link(i), tag = i.id ? 'button' : u ? 'a' : 'div';
+  const tm = i.tm ? esc(t12(i.tm)) + (i.end ? `<small style="color:var(--mut)">to ${esc(t12(i.end))}</small>` : '') : '–';
+  const who = i.id ? (i.who !== RES.me ? i.who : '') : (i.who && i.who !== RES.me ? i.who : '');
+  return `<${tag} class="it${i.id ? ' ev' : ''}${i.done ? ' done' : ''}" style="--kc:var(--k-${i.k})"${u ? ` href="${esc(u)}"` : ''}${i.id ? evAttr(i) + ' type="button"' : ''}><div class="tm">${tm}<small>${esc(KIND[i.k])}</small></div>
+    <div class="tx"><b>${esc(i.title)}</b><span>${esc(i.sub || '')}</span>${i.note ? `<span class="note">Last: ${esc(i.note)}</span>` : ''}${who ? `<span>${esc(who)}</span>` : ''}</div>
+    <div class="tg">${i.rep ? '<span class="chip">Repeats</span>' : ''}${i.late ? `<span class="chip bad">Late · ${esc(fdl(i.late))}</span>` : ''}${i.hot ? '<span class="chip bad">Hot</span>' : ''}${i.done ? '<span class="chip ok">Done</span>' : ''}${i.id && i.of > 1 && !i.done ? `<span class="chip">${i.dn}/${i.of} done</span>` : ''}</div></${tag}>`;
+}
+function dayHtml(){
+  const f = monday(CUR);
+  const strip = `<div class="strip">${[0,1,2,3,4,5,6].map(n => { const d = addD(f, n), c = onDay(d).length; return `<button data-day="${d}" class="${d === CUR ? 'on' : ''}${d === today() ? ' today' : ''}"><small>${DOW[n]}</small><b>${dnum(d)}</b><span>${c || ''}</span></button>`; }).join('')}</div>`;
+  const L = onDay(CUR);
+  if (!L.length) return strip + `<div class="empty">Nothing on ${esc(fdl(CUR))}${OFF.size || WHO ? ' with these filters' : ''}.</div>`;
+  const timed = L.filter(i => i.tm && !i.late), late = L.filter(i => i.late), rest = L.filter(i => !i.tm && !i.late);
+  return strip + `<div class="day">${late.length ? `<h3>Overdue · ${late.length}</h3>${late.map(itemHtml).join('')}` : ''}${timed.length ? `<h3>At a set time · ${timed.length}</h3>${timed.map(itemHtml).join('')}` : ''}${rest.length ? `<h3>During the day · ${rest.length}</h3>${rest.map(itemHtml).join('')}` : ''}</div>`;
+}
+function miniHtml(i){ const u = i.id ? '' : link(i), tag = i.id ? 'button' : u ? 'a' : 'div'; return `<${tag} class="mi${i.late ? ' late' : ''}${i.done ? ' done' : ''}" style="--kc:var(--k-${i.k})"${u ? ` href="${esc(u)}"` : ''}${i.id ? evAttr(i) + ' type="button"' : ''}>${i.tm ? `<b>${esc(t12(i.tm))}</b> ` : ''}<b>${esc(i.title)}</b><br><span>${esc(KIND[i.k])}${i.sub ? ' · ' + esc(i.sub) : ''}</span></${tag}>`; }
+function weekHtml(){
+  const f = monday(CUR), MAX = 8;
+  return `<div class="week">${[0,1,2,3,4,5,6].map(n => { const d = addD(f, n), L = onDay(d);
+    return `<section class="wk${d === today() ? ' today' : ''}"><header data-day="${d}" data-to="day"><b>${DOW[n]} ${dnum(d)}</b><small>${L.length || ''}</small></header><div class="cell">${L.slice(0, MAX).map(miniHtml).join('')}${L.length > MAX ? `<button class="more" data-day="${d}" data-to="day">+${L.length - MAX} more</button>` : ''}</div></section>`; }).join('')}</div>`;
+}
+function monthHtml(){
+  const [f, t] = range(), n = Math.round((Date.parse(t) - Date.parse(f)) / 864e5) + 1, mo = CUR.slice(0, 7);
+  let h = `<div class="mon">${DOW.map(d => `<div class="dn">${d}</div>`).join('')}`;
+  for (let i = 0; i < n; i++) { const d = addD(f, i), L = onDay(d), by = {}; L.forEach(x => by[x.k] = (by[x.k] || 0) + 1); const late = L.filter(x => x.late).length;
+    h += `<button class="c${d.slice(0, 7) !== mo ? ' out' : ''}${d === today() ? ' today' : ''}" data-day="${d}" data-to="day" aria-label="${esc(fdl(d))}: ${L.length} items"><span class="n">${dnum(d)}</span><span class="dots">${Object.keys(by).map(k => `<i style="--kc:var(--k-${k})" title="${esc(KIND[k])}">${by[k]}</i>`).join('')}</span>${late ? `<span class="late">${late} late</span>` : ''}</button>`; }
+  return h + '</div>';
+}
+
+/* ---------- events ---------- */
+async function go(fn){ fn(); await run(() => load()); render(); }
+$('tabs').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; try { localStorage.setItem('pt_cal_view', b.dataset.v); } catch (x) {} go(() => { V = b.dataset.v; }); };
+$('bar').onclick = e => { if (e.target.closest('#addEv')) { evForm(); return; } const b = e.target.closest('[data-go]'); if (!b) return; const g = +b.dataset.go;
+  go(() => { if (!g) CUR = today(); else if (V === 'month') { const d = new Date(CUR.slice(0, 8) + '01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + g); CUR = d.toISOString().slice(0, 10); } else CUR = addD(CUR, V === 'week' ? 7 * g : g); }); };
+$('bar').onchange = e => { if (e.target.id === 'whoSel') { WHO = e.target.value; render(); } };
+$('legend').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; OFF.has(b.dataset.k) ? OFF.delete(b.dataset.k) : OFF.add(b.dataset.k); render(); };
+$('view').onclick = e => { const ev = e.target.closest('[data-ev]'); if (ev) { showEv(ev.dataset.ev, ev.dataset.occ); return; } const b = e.target.closest('[data-day]'); if (!b || e.target.closest('a')) return; go(() => { CUR = b.dataset.day; if (b.dataset.to) V = 'day'; }); };
+$('refresh').onclick = () => { DATA = {}; run(async () => { await load(true); render(); toast('Updated'); }); };
+$('portal').onclick = () => { location.href = PORTAL; };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && RES) { DATA = {}; load(true).then(render).catch(() => {}); } });
+setInterval(() => { if (!document.hidden && RES && $('sheet').classList.contains('hide')) { DATA = {}; load(true).then(render).catch(() => {}); } }, 600000);   // fresh every 10 minutes, so new items get reminders
+
+/* ---------- meetings, tasks and visits ---------- */
+function openSheet(html){ $('pane').innerHTML = html; $('sheet').classList.remove('hide'); const f = $('pane').querySelector('input:not([type=radio]),button'); if (f) f.focus(); }
+function closeSheet(){ $('sheet').classList.add('hide'); $('pane').innerHTML = ''; }
+$('sheet').onclick = e => { if (e.target.id === 'sheet' || e.target.closest('[data-close]')) closeSheet(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').classList.contains('hide')) closeSheet(); });
+const findEv = (id, occ) => (RES ? RES.items : []).find(i => i.id === id && (!occ || i.occ === occ)) || (RES ? RES.items : []).find(i => i.id === id);
+const mineIn = ev => String(ev.People || '').split(',').some(n => n.trim().toLowerCase() === String(RES.me).toLowerCase());
+const canEdit = ev => RES.boss || String(ev.CreatedBy).toLowerCase() === String(RES.me).toLowerCase();
+async function evForm(id){
+  if (!PEOPLE) { const r = await run(() => jsonp('calPeople')); if (!r) return; PEOPLE = r.people; }
+  const it = id ? findEv(id) : null, ev = it ? it.ev : {Kind: 'Meeting', Date: V === 'day' ? CUR : today(), People: RES.me, Repeat: ''};
+  const mine = String(ev.People || '').split(',').map(x => x.trim().toLowerCase());
+  const list = [...new Set([RES.me, ...PEOPLE])];
+  openSheet(`<h3 id="shT">${id ? 'Change' : 'New meeting, task or visit'}</h3><form id="evF" novalidate>
+    <div class="fl"><span>Type</span><div class="kinds">${Object.keys(EVK).map(k => `<label style="--kc:var(--k-${EVK[k]})"><input type="radio" name="Kind" value="${k}"${ev.Kind === k ? ' checked' : ''}><span>${k}</span></label>`).join('')}</div></div>
+    <label class="fl"><span>What is it</span><input name="Title" maxlength="120" required value="${esc(ev.Title || '')}" placeholder="Morning meeting, TKM audit, collect RC copy"></label>
+    <div class="two"><label class="fl"><span>Date</span><input type="date" name="Date" required value="${esc(ev.Date)}"></label><label class="fl"><span>Place</span><input name="Place" maxlength="120" value="${esc(ev.Place || '')}" placeholder="Showroom"></label></div>
+    <div class="two"><label class="fl"><span>Start time (optional)</span><input type="time" name="Time" value="${esc(ev.Time || '')}"></label><label class="fl"><span>End time (optional)</span><input type="time" name="EndTime" value="${esc(ev.EndTime || '')}"></label></div>
+    <div class="fl"><span>Who is in it</span><div class="ppl">${list.map(n => `<label><input type="checkbox" name="People" value="${esc(n)}"${mine.includes(n.toLowerCase()) ? ' checked' : ''}>${esc(n === RES.me ? n + ' (me)' : n)}</label>`).join('')}</div></div>
+    <div class="two"><label class="fl"><span>Repeat</span><select name="Repeat">${Object.keys(REP).map(k => `<option value="${k}"${(ev.Repeat || '') === k ? ' selected' : ''}>${REP[k]}</option>`).join('')}</select></label><label class="fl"><span>Repeat until (optional)</span><input type="date" name="Until" value="${esc(ev.Until || '')}"></label></div>
+    <label class="fl"><span>Notes</span><textarea name="Notes" maxlength="1000">${esc(ev.Notes || '')}</textarea></label>
+    <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" type="submit">${id ? 'Save changes' : 'Add to calendar'}</button></div></form>`);
+  $('evF').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), o = {EvID: id || ''};
+    ['Kind', 'Title', 'Date', 'Time', 'EndTime', 'Place', 'Repeat', 'Until', 'Notes'].forEach(k => o[k] = (f.get(k) || '').trim());
+    o.People = f.getAll('People');
+    if (o.Title.length < 2) return toast('Write what it is');
+    if (!o.Date) return toast('Choose the date');
+    if (o.EndTime && (!o.Time || o.EndTime <= o.Time)) return toast('The end time must be after the start time');
+    const r = await run(() => jsonp('calSave', {ev: o})); if (!r) return;
+    closeSheet(); toast(id ? 'Saved' : 'Added to the calendar');
+    if (!id) CUR = o.Date;
+    DATA = {}; await run(() => load(true)); render();
+  };
+}
+function showEv(id, occ){
+  const i = findEv(id, occ); if (!i) return; const ev = i.ev, edit = canEdit(ev);
+  const when = fdl(i.occ) + (i.tm ? ', ' + t12(i.tm) + (i.end ? ' to ' + t12(i.end) : '') : '');
+  openSheet(`<h3 id="shT" style="--kc:var(--k-${i.k})"><i></i>${esc(ev.Title)}</h3>
+    <dl class="facts"><dt>Type</dt><dd>${esc(ev.Kind)}</dd><dt>When</dt><dd>${esc(when)}${i.late ? ` <span class="chip bad">Late</span>` : ''}</dd>
+    ${ev.Repeat ? `<dt>Repeats</dt><dd>${esc(REP[ev.Repeat])}${ev.Until ? ' until ' + esc(fdl(ev.Until)) : ''}</dd>` : ''}
+    ${ev.Place ? `<dt>Place</dt><dd>${esc(ev.Place)}</dd>` : ''}<dt>People</dt><dd>${esc(ev.People)}</dd>
+    ${ev.Notes ? `<dt>Notes</dt><dd style="white-space:pre-wrap">${esc(ev.Notes)}</dd>` : ''}<dt>Added by</dt><dd>${esc(ev.CreatedBy)}</dd>
+    <dt>Done</dt><dd>${i.of > 1 ? `${i.dn} of ${i.of}${(i.dnames || []).length ? ': ' + esc(i.dnames.join(', ')) : ''}` : i.done ? 'Yes' + (ev.DoneBy ? ' (ticked by ' + esc(ev.DoneBy) + ')' : '') : 'Not yet'}</dd></dl>
+    <div class="acts"><button class="btn pri" id="evDone">${mineIn(ev) ? (i.done ? 'Mark my part not done' : 'Mark my part done') : (i.done ? 'Mark not done' : 'Mark done for everyone')}${ev.Repeat ? ' (this day)' : ''}</button>${mineIn(ev) && edit && i.of > 1 && !i.done ? '<button class="btn" id="evAll">Done for everyone</button>' : ''}${edit ? '<button class="btn" id="evEdit">Change</button><button class="btn" id="evDel" style="color:var(--bad)">Remove</button>' : ''}<button class="btn" data-close>Close</button></div>`);
+  const tick = async all => { const r = await run(() => jsonp('calDone', {id, date: i.occ, all: all ? 1 : ''})); if (!r) return; closeSheet(); toast(r.of > 1 && !r.all ? (r.done ? 'Your part is done' : 'Marked not done') + ' · ' + r.n + ' of ' + r.of + ' done' : r.done ? 'Marked done' : 'Marked not done'); DATA = {}; await run(() => load(true)); render(); };
+  $('evDone').onclick = () => tick(false); if ($('evAll')) $('evAll').onclick = () => tick(true);
+  if (edit) {
+    $('evEdit').onclick = () => evForm(id);
+    $('evDel').onclick = async () => {
+      const b = $('evDel'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = ev.Repeat ? 'Tap again to remove every date' : 'Tap again to remove'; return; }
+      const r = await run(() => jsonp('calCancel', {id})); if (!r) return; closeSheet(); toast('Removed'); DATA = {}; await run(() => load(true)); render();
+    };
+  }
+}
+
+/* ── Automatic logout, the same in every Planet Toyota app (24 Nov 2026) ──
+   8 am to 8:30 pm: no automatic logout. At 8:30 pm everyone except the Dealer Principal is logged out, and from
+   8:30 pm to 8 am a login lasts only while in use: 15 minutes without a touch logs it out. The portal script checks
+   the same rule, so it holds even when a page is left open. */
+var PT_AUTO = (function () {
+  var NIGHT = 20 * 60 + 30, MORNING = 8 * 60, IDLE = 15 * 60000, last = Date.now();
+  function sess() { try { return JSON.parse(localStorage.getItem('pt_portal') || 'null') || {}; } catch (e) { return {}; } }
+  function exempt(u) { u = u || {}; return /dealer\s*principal|owner/i.test(u.designation || '') || String(u.empId || '').toUpperCase() === 'ADMIN'; }
+  function istMin(ms) { var d = new Date(ms + 5.5 * 3600e3); return d.getUTCHours() * 60 + d.getUTCMinutes(); }
+  function cutoff(at) { var d = new Date(at + 5.5 * 3600e3), day = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - 5.5 * 3600e3 + NIGHT * 60000; return istMin(at) < NIGHT ? day : day + 864e5; }
+  function due() {
+    var s = sess(), now = Date.now(), m = istMin(now);
+    if (!s.token || exempt(s.user)) return '';
+    if (s.at && now >= cutoff(s.at)) return 'Logged out at 8:30 pm. Please log in again.';
+    if ((m >= NIGHT || m < MORNING) && now - last > IDLE) return 'Logged out after 15 minutes without use (8:30 pm to 8 am).';
+    return '';
+  }
+  function signOut(msg, portalUrl) {   // ends the portal login on this device, then shows the portal login
+    var s = sess();
+    try { localStorage.removeItem('pt_portal'); if (msg) localStorage.setItem('pt_portal_msg', msg); } catch (e) {}
+    var go = function () { location.href = portalUrl; };
+    if (!s.token || !s.api) return go();
+    var t = setTimeout(go, 4000);
+    fetch(s.api + '?payload=' + encodeURIComponent(JSON.stringify({ action: 'logout', token: s.token })) + '&n=' + Date.now()).catch(function () {}).then(function () { clearTimeout(t); go(); });
+  }
+  ['click', 'keydown', 'touchstart', 'scroll', 'input', 'mousemove'].forEach(function (ev) { document.addEventListener(ev, function () { last = Date.now(); }, { capture: true, passive: true }); });
+  return { due: due, signOut: signOut, touch: function () { last = Date.now(); } };
+})();
+function autoOutCal(){ const why = PT_AUTO.due(); if (why) PT_AUTO.signOut(why, PORTAL); }
+setInterval(autoOutCal, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) autoOutCal(); });
+
+/* ---------- start ---------- */
+(async function start(){
+  if (!tok()) { location.replace(PORTAL); return; }
+  let saved = ''; try { saved = localStorage.getItem('pt_cal_view') || ''; } catch (e) {}
+  V = ['day', 'week', 'month'].includes(saved) ? saved : window.matchMedia('(min-width:900px)').matches ? 'week' : 'day';
+  try { await load(); $('who').textContent = 'Calendar · ' + RES.me; $('gate').classList.add('hide'); render(); }
+  catch (e) { if (/expired|log in/i.test(e.message)) { location.replace(PORTAL); return; } gate('Could not open the calendar', e.message, true); }
+})();
+</script>
+</body>
+</html>
